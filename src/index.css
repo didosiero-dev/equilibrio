@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Paleta clara — jade sereno sobre superficies casi blancas */
+  --bg: 247 249 247;
+  --surface: 255 255 255;
+  --surface-2: 241 245 243;
+  --border: 224 231 228;
+  --ink: 20 35 31;
+  --muted: 100 116 111;
+  --primary: 47 158 139;
+  --primary-ink: 255 255 255;
+  --primary-soft: 224 244 239;
+  --reward: 233 152 74;
+  --reward-soft: 253 237 219;
+  --success: 42 157 104;
+  --warn: 214 158 46;
+  --danger: 200 76 76;
+}
+
+.dark {
+  /* Paleta oscura — verde pino profundo */
+  --bg: 14 22 19;
+  --surface: 22 32 28;
+  --surface-2: 28 40 35;
+  --border: 42 56 50;
+  --ink: 233 241 237;
+  --muted: 148 166 159;
+  --primary: 74 190 168;
+  --primary-ink: 8 20 17;
+  --primary-soft: 26 51 46;
+  --reward: 240 168 96;
+  --reward-soft: 54 42 28;
+  --success: 74 190 140;
+  --warn: 224 178 82;
+  --danger: 224 116 116;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: rgb(var(--bg));
+  color: rgb(var(--ink));
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Respeta la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Foco visible y accesible en toda la app */
+:focus-visible {
+  outline: 2px solid rgb(var(--primary));
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl bg-surface border border-border shadow-card;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-base font-medium
+      transition-colors focus-visible:outline-none disabled:opacity-50 disabled:cursor-not-allowed;
+    min-height: 48px;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-primary-ink hover:opacity-90 active:opacity-80;
+  }
+  .btn-ghost {
+    @apply btn bg-surface-2 text-ink hover:bg-border/60;
+  }
+  .btn-reward {
+    @apply btn bg-reward text-white hover:opacity-90;
+  }
+  .input {
+    @apply w-full rounded-xl border border-border bg-surface px-4 py-3 text-base text-ink
+      placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary;
+    min-height: 48px;
+  }
+  .label {
+    @apply block text-sm font-medium text-muted mb-1.5;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium;
+  }
+}
+
+/* Área segura para dispositivos con notch */
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+}
+.safe-top {
+  padding-top: max(env(safe-area-inset-top), 0px);
+}
